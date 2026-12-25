@@ -1,0 +1,180 @@
+# Stock Clock One
+
+<p>
+  <a href="README.md">🇬🇧 English</a> &nbsp;|&nbsp;
+  <strong>🇩🇪 Deutsch</strong> &nbsp;|&nbsp;
+  <a href="README.pl.md">🇵🇱 Polski</a>
+</p>
+
+**NTP-synchronisierte Dual-Zeitzonen-Börsenuhr und Live-Aktienmonitor für Android mit Kotlin, Jetpack Compose, Material 3 und lokalem SQLite — vorbefüllt mit den Top 20 der größten NASDAQ-Unternehmen nach Marktkapitalisierung sowie einer Hintergrund-Warteschlange für die Warschauer Börse (GPW).**
+
+![Stock Clock One — Live-Dualuhr & NASDAQ-Kurs](docs/01-portrait-live-nasdaq.png)
+
+---
+
+## ✨ Hauptfunktionen
+
+- **Atomare NTP-Zeitsynchronisation (`NtpTimeProvider`)** — fragt `time.google.com`, `time.cloudflare.com` und `pool.ntp.org` ab (mit HTTPS-`Date`-Header-Fallback), sodass Börsen-Countdowns und Kerzenabschlüsse exakt bleiben.
+- **Duale Marktuhren & Sitzungs-Countdowns (`TimeAndSessionEngine`):**
+  - Zeigt die **Heimatuhr** (automatisch erkannt, z. B. `WARSAW (PL)` mit `WIG20`) direkt neben der **Börsenuhr** des aktiven Wertpapiers (z. B. `NEW YORK (ET)` mit `IXIC`).
+  - Erkennung der Handelsphasen für US (`23×5` regulär/Pre/After-Hours/Overnight), Xetra (`XETR`), Frankfurt (`XFRA`), Warschau (`GPW`), Tokio (`TSE`), Seoul (`KRX`), Riad (`TADAWUL`), Krypto (`24×7`) und FX (`24×5`).
+- **Vorbefüllte Watchlist — Top 20 NASDAQ + Warschau GPW (`45/99` gespeichert):**
+  - **20/20 überwacht (`★`):** `AAPL`, `GOOGL`, `MSFT`, `NVDA`, `AMZN`, `SPCX`, `ANT`, `AVGO`, `META`, `TSLA`, `WMT`, `MU`, `AMD`, `SKHY`, `CSCO`, `ASML`, `PLTR`, `COST`, `PANW`, `INTC`.
+  - **25 GPW-Werte aus Warschau (tägliche `24h`-Hintergrundwarteschlange):** `PKN.WA`, `PKO.WA`, `PEO.WA`, `PZU.WA`, `DNP.WA`, `CDR.WA`, `KGH.WA`, `SPL.WA`, `ALE.WA`, `LPP.WA`, `KRU.WA`, `PGE.WA`, `KTY.WA`, `MBK.WA`, `OPL.WA`, `ALR.WA`, `CPS.WA`, `BDX.WA`, `TPE.WA`, `JSW.WA` sowie 5 Beta-ETF-WIG-Fonds.
+  - Unterstützt bis zu **`99` gespeicherte** und **`20` aktiv rotierende/überwachte** Titel (`StockClockLimits`).
+- **Live-Kurse, Optionsstimmung & duale Datenquellen (`StockDataEngine`):**
+  - Schlüssellose **Yahoo-Finance**-Kurse, Intraday-Reihen, OHLC-Kerzen, globale Suche und US-Optionsketten (`CALL`/`PUT` Open Interest & Quote).
+  - Natives schlüsselloses **Deutsche-Börse**-JSON-API (`XETR` / `XFRA`) für direkte ISIN-Abfragen sowie **Onvista**-Optionsschein-Stimmung.
+- **Interaktive Linien- und Kerzencharts:**
+  - Tippen auf den Chart wechselt zwischen **`LINE`** und **`CANDLES`** inklusive Vortagesschluss-Linie, Hoch-/Tiefmarken und Extended-Hours-Anzeige.
+  - Live-**Kerzen-Fortschrittsbalken** (`1m`, `5m`, `1H`, `1D`) mit optionalen synthetisierten `AudioTrack`-Signaltönen.
+- **365-Tage-SQLite-Historie lokal (`StockHistoryDb`):**
+  - Speichert bis zu 365 Tage tägliche Open-/Mid-Session-/Close-/Low-/High-/Volumen-Werte je Ticker sowie `quote_cache` für sofortigen Start.
+  - Eigener Verlaufsdialog mit den Zeiträumen `7D`, `14D`, `30D`, `90D` und `1Y`.
+- **Globale Suche & Schnellhinzufügen (`AddInstrumentDialog`):**
+  - Suche nach Ticker, Firmenname oder ISIN weltweit (US, Deutschland, Polen `.WA`, Japan `.T`, Korea `.KS`, Saudi-Arabien `.SR`, FX `EURUSD=X`, Krypto `BTC-USD`).
+- **Adaptive Hoch- und Querformat-Layouts** — geeignet für die Handnutzung und als Tisch- oder Nachttischuhr (`fullSensor`).
+
+---
+
+## 📦 Vorbefüllte Top-20-NASDAQ-Watchlist
+
+| # | Ticker | Unternehmen | # | Ticker | Unternehmen |
+|---:|:---|:---|---:|:---|:---|
+| 1 | `AAPL` | Apple Inc. | 11 | `WMT` | Walmart Inc. |
+| 2 | `GOOGL` | Alphabet Inc. | 12 | `MU` | Micron Technology, Inc. |
+| 3 | `MSFT` | Microsoft Corporation | 13 | `AMD` | Advanced Micro Devices, Inc. |
+| 4 | `NVDA` | NVIDIA Corporation | 14 | `SKHY` | SK hynix Inc. (ADR) |
+| 5 | `AMZN` | Amazon.com, Inc. | 15 | `CSCO` | Cisco Systems, Inc. |
+| 6 | `SPCX` | Space Exploration Technologies | 16 | `ASML` | ASML Holding N.V. |
+| 7 | `ANT` | Anthropic, PBC | 17 | `PLTR` | Palantir Technologies Inc. |
+| 8 | `AVGO` | Broadcom Inc. | 18 | `COST` | Costco Wholesale Corporation |
+| 9 | `META` | Meta Platforms, Inc. | 19 | `PANW` | Palo Alto Networks, Inc. |
+| 10 | `TSLA` | Tesla, Inc. | 20 | `INTC` | Intel Corporation |
+
+*Zusätzlich sind 25 Werte der Warschauer Börse (`GPW` / `WIG20` / Beta ETF) in der täglichen `24h`-Hintergrundwarteschlange enthalten.*
+
+---
+
+## 📸 Screenshots (Echtes Android-Gerät, 1084×2412)
+
+### 1. Duale Marktuhr & Live-NASDAQ-Kurs (Linienchart)
+![Duale Marktuhr und Live-NASDAQ-Kurs](docs/01-portrait-live-nasdaq.png)
+
+### 2. Live-Intraday-Ansicht (Kerzen-Umschaltung)
+![Live-Intraday-Chartansicht](docs/02-portrait-candles.png)
+
+### 3. Erweiterte Watchlist (`45/99` gespeichert, `★ 20/20` aktiv)
+![Erweiterte Watchlist](docs/03-portrait-watchlist.png)
+
+### 4. 365-Tage-SQLite-Verlaufsdialog
+![365-Tage-SQLite-Verlaufsdialog](docs/04-history-dialog.png)
+
+### 5. Globale Suche & Hinzufügen-Dialog
+![Globale Suche und Hinzufügen-Dialog](docs/05-add-search-dialog.png)
+
+---
+
+## 📥 APK herunterladen & installieren (ab Android 8.0+)
+
+Ein installationsfertiges Debug-APK ist im neuesten GitHub-Release hinterlegt:
+
+👉 **[`stockclockone-debug.apk` unter Releases herunterladen](https://github.com/ostrowto/stock-clock-one/releases/latest)**
+
+### Installation auf dem Smartphone (ohne PC)
+1. Öffne die [Releases-Seite](https://github.com/ostrowto/stock-clock-one/releases/latest) im Browser deines Smartphones und lade **`stockclockone-debug.apk`** herunter.
+2. Tippe auf die heruntergeladene Datei und erlaube bei Nachfrage **„Unbekannte Apps installieren“** für deinen Browser oder Dateimanager.
+3. Bestätige die Installation. Falls **Google Play Protect** eine Warnung anzeigt (üblich bei APKs außerhalb des Play Store), tippe auf **Weitere Details → Trotzdem installieren**.
+4. Starte **StockClockOne**, wähle deine Heimatuhr (z. B. `WARSAW (PL)`), und die Live-NASDAQ-Kurse werden automatisch geladen.
+
+### Installation über ADB (optional)
+```bash
+adb install -r stockclockone-debug.apk
+```
+
+---
+
+## 🏗️ Architektur & Technologie-Stack
+
+- **Sprache:** Kotlin `2.2.10`
+- **UI-Framework:** Jetpack Compose (`composeBom 2026.02.01`) + Material 3
+- **Persistenz:** `SQLiteOpenHelper` (`daily_history` + `quote_cache`) & `SharedPreferences`
+- **Nebenläufigkeit:** Kotlin Coroutines `1.8.1` (`Dispatchers.IO` für NTP, Kursabfragen, Verlauf und Klangsynthese)
+- **Netzwerk & JSON:** `HttpURLConnection` + `org.json.JSONObject` (keine schweren externen HTTP-/JSON-Bibliotheken)
+- **Externe APIs (ohne API-Schlüssel):** Yahoo Finance (`query1`/`query2`), Deutsche-Börse-API (`api.live.deutsche-boerse.com`), Onvista-Optionsscheine
+- **Build-System:** Gradle Kotlin DSL + Version Catalog (`gradle/libs.versions.toml`), AGP `9.5.3`
+- **SDK-Ziele:** `minSdk 26` (Android 8.0+) • `targetSdk 36` • `compileSdk 37` • `versionName "1.0.0"`
+
+```mermaid
+flowchart LR
+    UI["Jetpack Compose UI<br/>MainActivity + StockClockDialogs"] --> C["Dual-Uhr & Charts<br/>Linie / Kerzen + Fortschritt"]
+    NTP["NtpTimeProvider<br/>Google / Cloudflare / Pool NTP<br/>+ HTTPS-Date-Fallback"] --> UI
+    SES["ExchangeSessionEngine<br/>US / GPW / XETR / TSE / KRX / FX"] --> UI
+    DATA["StockDataEngine<br/>Yahoo / Deutsche Boerse / Onvista"] <--> UI
+    DB["StockHistoryDb (SQLite)<br/>365d daily_history + quote_cache"] <--> UI
+    PREF["WatchlistPrefs<br/>Top 20 NASDAQ + GPW + Einstellungen"] <--> UI
+```
+
+---
+
+## 📁 Projektstruktur
+
+```text
+stock-clock-one/
+├── stockclockone/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/example/stockclockone/
+│       │   ├── MainActivity.kt            # Dual-Uhr-UI, Linien-/Kerzencharts, Akkordeon, Rotation
+│       │   ├── StockClockDialogs.kt       # Heimatuhr-Setup, globale Suche & 365-Tage-Verlauf
+│       │   ├── StockClockTheme.kt         # Farbpalette, Typografie & Compose-Theme
+│       │   ├── StockDataEngine.kt         # Yahoo Finance, Deutsche Boerse & Onvista-Clients
+│       │   ├── StockModels.kt             # Modelle, Top 20 NASDAQ + GPW Watchlist & Formatierer
+│       │   ├── StockStorage.kt            # SharedPreferences + SQLiteOpenHelper (365d + Cache)
+│       │   └── TimeAndSessionEngine.kt    # NTP-Sync, Handelszeiten, Kerzen-Timer & AudioTrack
+│       └── res/                           # Adaptive App-Icons, Theme & Strings
+├── docs/                                  # Screenshots vom echten Gerät (1084×2412)
+├── gradle/                                # Gradle-Wrapper & libs.versions.toml
+├── build.gradle.kts
+├── settings.gradle.kts
+├── LICENSE                                # MIT
+├── README.md                              # Englische Dokumentation
+├── README.de.md                           # Deutsche Dokumentation
+└── README.pl.md                           # Polnische Dokumentation
+```
+
+---
+
+## 🚀 Aus dem Quellcode erstellen
+
+### Android Studio
+1. Repository klonen und Hauptordner in **Android Studio** öffnen:
+   ```bash
+   git clone https://github.com/ostrowto/stock-clock-one.git
+   ```
+2. Gradle Sync abwarten und **`stockclockone`** auf einem Gerät ab Android 8.0+ starten.
+
+### Kommandozeile (Gradle Wrapper)
+```bash
+git clone https://github.com/ostrowto/stock-clock-one.git
+cd stock-clock-one
+./gradlew :stockclockone:assembleDebug
+# Oder direkt auf einem verbundenen Gerät installieren:
+./gradlew :stockclockone:installDebug
+```
+
+> **Hinweis:** Unter Windows `gradlew.bat` anstelle von `./gradlew` verwenden.
+
+---
+
+## Verwandte Projekte
+
+- [**atomic-clock5**](https://github.com/ostrowto/atomic-clock5) — minimale Offline-NTP-Tischuhr (ohne Wetter-API).
+- [**atomic-clock6-weather**](https://github.com/ostrowto/atomic-clock6-weather) — NTP-Tischuhr mit Open-Meteo Live-Wetter & Stundenvorhersage.
+
+---
+
+## Lizenz
+
+[MIT](LICENSE) © 2026 ostrowto
