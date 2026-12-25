@@ -6,9 +6,9 @@
   <a href="README.pl.md">🇵🇱 Polski</a>
 </p>
 
-**NTP-synchronisierte Dual-Zeitzonen-Börsenuhr und Live-Aktienmonitor für Android mit Kotlin, Jetpack Compose, Material 3 und lokalem SQLite — vorbefüllt mit den Top 20 der größten NASDAQ-Unternehmen nach Marktkapitalisierung sowie einer Hintergrund-Warteschlange für die Warschauer Börse (GPW).**
+**NTP-synchronisierte Dual-Zeitzonen-Börsenuhr und Always-On-Live-Aktienmonitor für Android mit Kotlin, Jetpack Compose, Material 3 und lokalem SQLite — vorbefüllt mit den Top 20 der größten NASDAQ-Unternehmen nach Marktkapitalisierung sowie einer Hintergrund-Warteschlange für die Warschauer Börse (GPW).**
 
-![Stock Clock One — Live-Dualuhr & NASDAQ-Kurs](docs/01-portrait-live-nasdaq.png)
+![Stock Clock One — Always-On-Querformat-Tischmonitor](docs/01-landscape-live-nasdaq.png)
 
 ---
 
@@ -33,7 +33,10 @@
   - Eigener Verlaufsdialog mit den Zeiträumen `7D`, `14D`, `30D`, `90D` und `1Y`.
 - **Globale Suche & Schnellhinzufügen (`AddInstrumentDialog`):**
   - Suche nach Ticker, Firmenname oder ISIN weltweit (US, Deutschland, Polen `.WA`, Japan `.T`, Korea `.KS`, Saudi-Arabien `.SR`, FX `EURUSD=X`, Krypto `BTC-USD`).
-- **Adaptive Hoch- und Querformat-Layouts** — geeignet für die Handnutzung und als Tisch- oder Nachttischuhr (`fullSensor`).
+- **Always-On-Tisch- & Wandmonitor (Daueranzeige auf dem Smartphone):**
+  - Hält das Display **dauerhaft eingeschaltet** (`FLAG_KEEP_SCREEN_ON`) im immersiven Vollbildmodus (ausgeblendete Systemleisten), sodass ein angedocktes oder zweites Smartphone ständig als Live-Börsenmonitor auf dem Schreibtisch oder Nachttisch laufen kann.
+  - **Automatisches 10-Sekunden-Karussell** wechselt flüssig durch bis zu `20` überwachte Titel (`SHOW`) und pausiert automatisch (`⏸ HOLD`), sobald man einen Chart antippt, auf Kerzen umschaltet oder ein Dialogfenster öffnet.
+  - Passt sich nahtlos zwischen **Querformat (`2412×1084`)** und **Hochformat (`1084×2412`)** via `fullSensor` an.
 
 ---
 
@@ -56,21 +59,34 @@
 
 ---
 
-## 📸 Screenshots (Echtes Android-Gerät, 1084×2412)
+## 📸 Screenshots (Echtes Android-Gerät)
 
-### 1. Duale Marktuhr & Live-NASDAQ-Kurs (Linienchart)
+### Querformat (`2412×1084` — Always-On-Tischansicht)
+
+#### 1. Duale Marktuhr & Live-NASDAQ-Kurs (`WMT` — Linienchart)
+![Querformat Duale Marktuhr und Live-NASDAQ-Kurs](docs/01-landscape-live-nasdaq.png)
+
+#### 2. Live-Chart im Querformat (Kerzen-Umschaltung)
+![Querformat Kerzenchart-Ansicht](docs/02-landscape-candles.png)
+
+#### 3. Erweiterte Watchlist im Querformat (`45/99` gespeichert, `★ 20/20` aktiv)
+![Querformat Erweiterte Watchlist](docs/03-landscape-watchlist.png)
+
+### Hochformat & Dialoge (`1084×2412`)
+
+#### 4. Duale Marktuhr & Live-NASDAQ-Kurs (Linienchart)
 ![Duale Marktuhr und Live-NASDAQ-Kurs](docs/01-portrait-live-nasdaq.png)
 
-### 2. Live-Intraday-Ansicht (Kerzen-Umschaltung)
+#### 5. Live-Intraday-Ansicht (Kerzen-Umschaltung)
 ![Live-Intraday-Chartansicht](docs/02-portrait-candles.png)
 
-### 3. Erweiterte Watchlist (`45/99` gespeichert, `★ 20/20` aktiv)
+#### 6. Erweiterte Watchlist (`45/99` gespeichert, `★ 20/20` aktiv)
 ![Erweiterte Watchlist](docs/03-portrait-watchlist.png)
 
-### 4. 365-Tage-SQLite-Verlaufsdialog
+#### 7. 365-Tage-SQLite-Verlaufsdialog
 ![365-Tage-SQLite-Verlaufsdialog](docs/04-history-dialog.png)
 
-### 5. Globale Suche & Hinzufügen-Dialog
+#### 8. Globale Suche & Hinzufügen-Dialog
 ![Globale Suche und Hinzufügen-Dialog](docs/05-add-search-dialog.png)
 
 ---
@@ -134,7 +150,7 @@ stock-clock-one/
 │       │   ├── StockStorage.kt            # SharedPreferences + SQLiteOpenHelper (365d + Cache)
 │       │   └── TimeAndSessionEngine.kt    # NTP-Sync, Handelszeiten, Kerzen-Timer & AudioTrack
 │       └── res/                           # Adaptive App-Icons, Theme & Strings
-├── docs/                                  # Screenshots vom echten Gerät (1084×2412)
+├── docs/                                  # Screenshots (Querformat 2412×1084 + Hochformat 1084×2412)
 ├── gradle/                                # Gradle-Wrapper & libs.versions.toml
 ├── build.gradle.kts
 ├── settings.gradle.kts

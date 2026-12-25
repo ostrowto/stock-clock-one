@@ -6,9 +6,9 @@
   <a href="README.pl.md">🇵🇱 Polski</a>
 </p>
 
-**Dual-timezone, NTP-synchronized Android market clock and live stock monitor built with Kotlin, Jetpack Compose, Material 3, and local SQLite — preloaded with the Top 20 largest NASDAQ companies by market cap plus a Warsaw Stock Exchange (GPW) background queue.**
+**Dual-timezone, NTP-synchronized Android market clock and always-on live stock monitor built with Kotlin, Jetpack Compose, Material 3, and local SQLite — preloaded with the Top 20 largest NASDAQ companies by market cap plus a Warsaw Stock Exchange (GPW) background queue.**
 
-![Stock Clock One — Live Dual Clock & NASDAQ Quote](docs/01-portrait-live-nasdaq.png)
+![Stock Clock One — Always-On Landscape Desk Monitor](docs/01-landscape-live-nasdaq.png)
 
 ---
 
@@ -33,7 +33,10 @@
   - Dedicated History dialog with `7D`, `14D`, `30D`, `90D`, and `1Y` ranges.
 - **Global Search & Quick Add (`AddInstrumentDialog`):**
   - Search by ticker, company name, or ISIN across US, Germany, Poland (`.WA`), Japan (`.T`), Korea (`.KS`), Saudi Arabia (`.SR`), FX (`EURUSD=X`), and Crypto (`BTC-USD`).
-- **Portrait & Landscape Adaptive Layouts** — designed for both handheld checks and dedicated desk/bedside stands (`fullSensor`).
+- **Always-On Desk & Wall Monitor (Continuous Live Display):**
+  - Keeps the phone screen **permanently awake** (`FLAG_KEEP_SCREEN_ON`) in full-screen immersive mode (hidden system bars) so a docked or spare phone can stay running continuously as a live trading-desk or bedside market dashboard.
+  - **Automatic 10-second ticker carousel** cycles smoothly through up to `20` monitored (`SHOW`) instruments and pauses automatically (`⏸ HOLD`) whenever you inspect a chart, switch to Candles, or open a dialog.
+  - Adapts seamlessly between **landscape (`2412×1084`)** and **portrait (`1084×2412`)** orientations via `fullSensor`.
 
 ---
 
@@ -56,21 +59,34 @@
 
 ---
 
-## 📸 Screenshots (Real Android Device, 1084×2412)
+## 📸 Screenshots (Real Android Device)
 
-### 1. Dual Market Clock & Live NASDAQ Quote (Line Chart)
+### Landscape Mode (`2412×1084` — Always-On Desk View)
+
+#### 1. Dual Market Clock & Live NASDAQ Quote (`WMT` — Line Chart)
+![Landscape Dual Market Clock and Live NASDAQ Quote](docs/01-landscape-live-nasdaq.png)
+
+#### 2. Landscape Live Chart (Candlestick Toggle)
+![Landscape Candlestick Chart View](docs/02-landscape-candles.png)
+
+#### 3. Landscape Expanded Watchlist (`45/99` Saved, `★ 20/20` Active)
+![Landscape Expanded Watchlist](docs/03-landscape-watchlist.png)
+
+### Portrait Mode & Dialogs (`1084×2412`)
+
+#### 4. Dual Market Clock & Live NASDAQ Quote (Line Chart)
 ![Dual Market Clock and Live NASDAQ Quote](docs/01-portrait-live-nasdaq.png)
 
-### 2. Live Intraday View (Candlestick Toggle)
+#### 5. Live Intraday View (Candlestick Toggle)
 ![Live Intraday Chart View](docs/02-portrait-candles.png)
 
-### 3. Expanded Watchlist (`45/99` Saved, `★ 20/20` Active)
+#### 6. Expanded Watchlist (`45/99` Saved, `★ 20/20` Active)
 ![Expanded Watchlist Accordion](docs/03-portrait-watchlist.png)
 
-### 4. 365-Day Local SQLite History Dialog
+#### 7. 365-Day Local SQLite History Dialog
 ![365-Day SQLite History Dialog](docs/04-history-dialog.png)
 
-### 5. Global Instrument Search & Quick Add Dialog
+#### 8. Global Instrument Search & Quick Add Dialog
 ![Global Search and Quick Add Dialog](docs/05-add-search-dialog.png)
 
 ---
@@ -134,7 +150,7 @@ stock-clock-one/
 │       │   ├── StockStorage.kt            # SharedPreferences + SQLiteOpenHelper (365d history + cache)
 │       │   └── TimeAndSessionEngine.kt    # NTP sync, session schedules, candle countdown & AudioTrack cues
 │       └── res/                           # Adaptive icons, theme & strings
-├── docs/                                  # Real-device screenshots (1084×2412)
+├── docs/                                  # Real-device screenshots (landscape 2412×1084 + portrait 1084×2412)
 ├── gradle/                                # Gradle wrapper & libs.versions.toml
 ├── build.gradle.kts
 ├── settings.gradle.kts

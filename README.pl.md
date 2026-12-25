@@ -6,9 +6,9 @@
   <strong>🇵🇱 Polski</strong>
 </p>
 
-**Podwójny, synchronizowany z NTP zegar giełdowy i monitor notowań na żywo na Androida napisany w Kotlin, Jetpack Compose, Material 3 oraz lokalnym SQLite — fabrycznie wyposażony w Top 20 największych spółek NASDAQ pod względem kapitalizacji oraz kolejkę dzienną GPW (Warszawa).**
+**Podwójny, synchronizowany z NTP zegar giełdowy i całodobowy monitor notowań na żywo na Androida napisany w Kotlin, Jetpack Compose, Material 3 oraz lokalnym SQLite — fabrycznie wyposażony w Top 20 największych spółek NASDAQ pod względem kapitalizacji oraz kolejkę dzienną GPW (Warszawa).**
 
-![Stock Clock One — Podwójny zegar i notowania NASDAQ na żywo](docs/01-portrait-live-nasdaq.png)
+![Stock Clock One — Widok poziomy jako stały monitor biurkowy](docs/01-landscape-live-nasdaq.png)
 
 ---
 
@@ -33,7 +33,10 @@
   - Dedykowane okno historii z zakresami `7D`, `14D`, `30D`, `90D` oraz `1Y`.
 - **Globalna wyszukiwarka i szybkie dodawanie (`AddInstrumentDialog`):**
   - Szukaj po tickerze, nazwie spółki lub ISIN na rynkach USA, Niemiec, Polski (`.WA`), Japonii (`.T`), Korei (`.KS`), Arabii Saudyjskiej (`.SR`), FX (`EURUSD=X`) oraz krypto (`BTC-USD`).
-- **Responsywny układ pionowy i poziomy** — wygodny na telefonie i jako zegar biurkowy (`fullSensor`).
+- **Stały podgląd Always-On (monitor biurkowy lub ścienny):**
+  - Aplikacja utrzymuje ekran **stale włączony** (`FLAG_KEEP_SCREEN_ON`) w pełnoekranowym trybie immersyjnym (ukryte paski systemowe), dzięki czemu telefon na podstawce lub zapasowy smartfon może bez przerwy działać jako żywy podgląd rynku na biurku albo stoliku nocnym.
+  - **Automatyczna karuzela co 10 sekund** płynnie przełącza się przez nawet `20` monitorowanych spółek (`SHOW`) i sama pauzuje (`⏸ HOLD`), gdy sprawdzasz wykres, włączysz świece albo otworzysz okno dialogowe.
+  - Automatycznie dopasowuje układ między **poziomym (`2412×1084`)** i **pionowym (`1084×2412`)** dzięki `fullSensor`.
 
 ---
 
@@ -56,21 +59,34 @@
 
 ---
 
-## 📸 Zrzuty ekranu (prawdziwy telefon Android, 1084×2412)
+## 📸 Zrzuty ekranu (prawdziwy telefon Android)
 
-### 1. Podwójny zegar giełdowy i notowania NASDAQ (wykres liniowy)
+### Widok poziomy (`2412×1084` — stały podgląd biurkowy)
+
+#### 1. Podwójny zegar giełdowy i notowania NASDAQ (`WMT` — wykres liniowy)
+![Poziomy podwójny zegar giełdowy i notowania NASDAQ](docs/01-landscape-live-nasdaq.png)
+
+#### 2. Widok poziomy z wykresem (przełączenie na świece)
+![Poziomy wykres świecowy](docs/02-landscape-candles.png)
+
+#### 3. Rozwinięta lista obserwowanych w poziomie (`45/99` zapisanych, `★ 20/20` aktywnych)
+![Pozioma rozwinięta lista obserwowanych](docs/03-landscape-watchlist.png)
+
+### Widok pionowy i okna dialogowe (`1084×2412`)
+
+#### 4. Podwójny zegar giełdowy i notowania NASDAQ (wykres liniowy)
 ![Podwójny zegar giełdowy i notowania NASDAQ](docs/01-portrait-live-nasdaq.png)
 
-### 2. Widok intraday na żywo (przełączenie na świece)
+#### 5. Widok intraday na żywo (przełączenie na świece)
 ![Widok wykresu intraday](docs/02-portrait-candles.png)
 
-### 3. Rozwinięta lista obserwowanych (`45/99` zapisanych, `★ 20/20` aktywnych)
+#### 6. Rozwinięta lista obserwowanych (`45/99` zapisanych, `★ 20/20` aktywnych)
 ![Rozwinięta lista obserwowanych](docs/03-portrait-watchlist.png)
 
-### 4. Okno 365-dniowej historii w lokalnym SQLite
+#### 7. Okno 365-dniowej historii w lokalnym SQLite
 ![Okno historii SQLite](docs/04-history-dialog.png)
 
-### 5. Globalna wyszukiwarka instrumentów i szybkie dodawanie
+#### 8. Globalna wyszukiwarka instrumentów i szybkie dodawanie
 ![Okno wyszukiwarki instrumentów](docs/05-add-search-dialog.png)
 
 ---
@@ -134,7 +150,7 @@ stock-clock-one/
 │       │   ├── StockStorage.kt            # SharedPreferences + SQLiteOpenHelper (365d + cache)
 │       │   └── TimeAndSessionEngine.kt    # NTP, harmonogramy sesji, odliczanie świec i AudioTrack
 │       └── res/                           # Adaptacyjne ikony, motyw i teksty
-├── docs/                                  # Zrzuty ekranu z prawdziwego telefonu (1084×2412)
+├── docs/                                  # Zrzuty ekranu (poziom 2412×1084 + pion 1084×2412)
 ├── gradle/                                # Gradle Wrapper i libs.versions.toml
 ├── build.gradle.kts
 ├── settings.gradle.kts
